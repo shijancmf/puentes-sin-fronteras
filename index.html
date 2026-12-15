@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puentes sin Fronteras — Flipbook</title>
+<meta name="claude:search" content="Flipbook interactivo con pase de páginas en 3D que presenta una propuesta de taller interdisciplinario de Formación Ciudadana, Ética Medioambiental e Interculturalidad para 7° y 8° básico. Se hojea como un libro: portada, reseña de la escuela, problema, preguntas, objetivos, cuatro libros con fichas y guías de actividades para estudiantes, validación y propuesta 2027. Colores azul rey y dorado, ilustraciones didácticas; también llamado libro digital o revista hojeable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14247e;--navy2:#0a1450;--gold:#f5c042;--tq:#3fb0c2;--red:#e0453f;--blue:#3f63d6;--paper:#fffdf6;--ink:#1c2242;--mut:#56607f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,#1d33a8 0%,var(--navy) 38%,var(--navy2) 100%);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;max-width:1240px;margin:0 auto}
+.top img{width:40px;height:auto}
+.top b{font:700 20px/1.1 'Baloo 2',sans-serif;color:var(--gold)}
+.top span{display:block;font-size:13px;opacity:.85}
+.top a.gh{margin-left:auto;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:600px){.top a.gh{display:none}}
+</style>
+<header class="top">
+  <img src="logo.png" alt="Insignia Escuela Julia Herrera Varas">
+  <div><b>Puentes sin Fronteras</b><span>Escuela Julia Herrera Varas · Mejillones · Propuesta 2027</span></div>
+</header>
+
+<style>
+.stage{position:relative;display:flex;justify-content:center;padding:6px 0 0}
+.scaler{position:relative}
+.zoom{transform-origin:0 0;position:absolute;left:0;top:0}
+.book{position:relative;width:calc(var(--P)*2);height:var(--H);perspective:2800px;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.single .book{width:var(--P);overflow:hidden;border-radius:6px}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,.1,.2,1),opacity .3s;cursor:pointer}
+.single .leaf{left:0;width:100%;cursor:default}
+.leaf.flipped{transform:rotateY(-180deg)}
+.single .leaf.flipped{opacity:0;transition:transform .7s cubic-bezier(.3,.1,.2,1),opacity .25s .45s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);}
+.leaf.up .face{box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.face.back{transform:rotateY(180deg)}
+.face.front{border-radius:0 6px 6px 0}.face.back{border-radius:6px 0 0 6px}
+.single .face{border-radius:6px}
+.face::after{content:"";position:absolute;top:0;bottom:0;width:34px;pointer-events:none}
+.face.front::after{left:0;background:linear-gradient(90deg,rgba(10,20,80,.22),rgba(10,20,80,0))}
+.face.back::after{right:0;background:linear-gradient(270deg,rgba(10,20,80,.22),rgba(10,20,80,0))}
+.single .face::after{display:none}
+.blank{width:100%;height:100%;background:repeating-linear-gradient(45deg,#f3eedf 0 12px,#f8f4e8 12px 24px)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 12px 6px;max-width:1240px;margin:0 auto}
+.bar button{min-height:44px;border:0;border-radius:999px;padding:0 16px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px}
+.bar button:hover{background:rgba(255,255,255,.22)}
+.bar .nav{background:var(--gold);color:var(--navy2);font-size:20px;width:52px;padding:0}
+.bar .nav:hover{background:#ffd76a}
+.bar .nav:disabled{opacity:.35;cursor:default;background:var(--gold)}
+.bar output{min-width:150px;text-align:center;font-weight:700;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 18px;justify-content:safe center;max-width:1240px;margin:0 auto}
+.chips button{flex:none;min-height:40px;border-radius:999px;border:2px solid var(--c,#fff);background:transparent;color:#fff;padding:0 14px;font-weight:700;font-size:14px}
+.hint{font-size:13px;text-align:center;opacity:.75;padding:0 12px 18px}
+@media(max-width:600px){.chips{justify-content:flex-start}}
+</style>
+<main class="stage" id="stage"><div class="scaler" id="scaler"><div class="zoom" id="zoom"><div class="book" id="book"></div></div></div></main>
+<nav class="bar">
+  <button class="nav" id="prev" aria-label="Página anterior">‹</button>
+  <output id="status">Portada</output>
+  <button class="nav" id="next" aria-label="Página siguiente">›</button>
+</nav>
+<div class="chips" id="chips"></div>
+<p class="hint">Haz clic en una página, usa las flechas del teclado o desliza el dedo para hojear.</p>
+
+<!-- ===================== PÁGINAS DEL LIBRO ===================== -->
+<style>
+.pg{--c:var(--navy);--cd:var(--navy);--cl:#e8ecfb;position:relative;width:100%;height:100%;padding:28px 34px 44px;background:var(--paper);color:var(--ink);font:14.5px/1.5 Nunito,sans-serif;overflow:hidden}
+.single .pg{overflow-y:auto;padding:22px 20px 46px}
+.pg[data-b="1"]{--c:#f5c042;--cd:#8a5f00;--cl:#fff3cf}
+.pg[data-b="2"]{--c:#e0453f;--cd:#b02e29;--cl:#fde3e1}
+.pg[data-b="3"]{--c:#3fb0c2;--cd:#0f7586;--cl:#dcf3f6}
+.pg[data-b="4"]{--c:#3f63d6;--cd:#2a46a8;--cl:#e2e8fb}
+.pg .run{font-size:13px;font-weight:800;color:var(--cd);display:flex;justify-content:space-between;border-bottom:2px solid var(--c);padding-bottom:6px;margin-bottom:14px}
+.pg .folio{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--mut);font-weight:700}
+.pg h2{font:800 27px/1.08 'Baloo 2',sans-serif;color:var(--cd);margin:0 0 10px}
+.pg h3{font:700 18px/1.15 'Baloo 2',sans-serif;color:var(--navy);margin:14px 0 6px}
+.pg p{margin:0 0 9px}
+.pg ul,.pg ol{margin:0 0 9px;padding-left:20px}
+.pg li{margin-bottom:4px}
+.pg small,.pg .note{font-size:13px;color:var(--mut)}
+.card{background:var(--cl);border-radius:12px;padding:11px 14px;margin:0 0 10px}
+.card.line{background:#fff;border:2px solid var(--c)}
+.card b.t{display:block;font:700 16px/1.2 'Baloo 2',sans-serif;color:var(--cd);margin-bottom:3px}
+.chip{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin:0 4px 4px 0}
+.pg[data-b="1"] .chip{color:var(--navy2)}
+.chip.o{background:#fff;color:var(--cd);border:2px solid var(--c)}
+.big{font:800 22px/1.2 'Baloo 2',sans-serif;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tw{overflow-x:auto;margin-bottom:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35}
+.tbl th{background:var(--c);color:#fff;text-align:left;padding:6px 7px;font-weight:800}
+.pg[data-b="1"] .tbl th{color:var(--navy2)}
+.tbl td{border:1.5px solid var(--cl);padding:6px 7px;vertical-align:top;height:31px}
+.tbl tr.ej td{background:#fffbe9;font-style:italic}
+.time{display:flex;border-radius:10px;overflow:hidden;font-size:13px;font-weight:800;margin:6px 0 10px}
+.time div{padding:7px 8px;color:#fff;white-space:nowrap}
+.time .i{background:var(--navy)}.time .d{background:var(--cd)}.time .c{background:#2c8a4a}
+.fic{display:grid;grid-template-columns:112px minmax(0,1fr);border:2px solid var(--c);border-radius:12px;overflow:hidden;font-size:13.5px;line-height:1.4}
+.fic dt{background:var(--cl);font-weight:800;color:var(--cd);padding:6px 9px;border-top:1.5px solid #fff}
+.fic dd{margin:0;padding:6px 10px;border-top:1.5px solid var(--cl)}
+.fic dt:first-of-type,.fic dd:first-of-type{border-top:0}
+.goal{background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}
+.goal svg{flex:none}
+.goal b{color:var(--gold);font:700 16px/1.2 'Baloo 2',sans-serif;display:block}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin-bottom:8px}
+.step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 16px 'Baloo 2',sans-serif}
+.pg[data-b="1"] .step i{color:var(--navy2)}
+.lines{border-bottom:1.5px dashed #b9bfd6;height:24px}
+.pic{width:100%;border-radius:12px;display:block;margin:0 0 10px;object-fit:cover}
+.ill{display:block;width:100%;height:auto;margin:6px 0 10px}
+.q{border-left:5px solid var(--c);padding:4px 0 4px 12px;margin:0 0 10px;font-weight:700}
+.bk{position:absolute;inset:0;padding:40px 36px;display:flex;flex-direction:column;background:var(--c);color:#fff}
+.pg[data-b="1"] .bk{color:var(--navy2)}
+.bk .n{font:800 18px/1 'Baloo 2',sans-serif;letter-spacing:.02em;opacity:.9}
+.bk h2{color:inherit;font-size:40px;line-height:1.02;margin:6px 0 8px}
+.bk p{font-size:16px;max-width:34ch}
+.bk .act{margin-top:auto;background:rgba(255,255,255,.92);color:var(--navy);border-radius:14px;padding:12px 14px}
+.bk .act b{display:block;font:700 19px/1.15 'Baloo 2',sans-serif;color:var(--cd)}
+.toc a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;padding:6px 0;border-bottom:1.5px dotted #c8cde0;font-weight:700}
+.toc a span{color:var(--mut);font-weight:600}
+.toc a.lb{color:var(--cd)}
+</style>
+
+<div id="src" hidden>
+
+<!-- 1 PORTADA -->
+<section class="pg cover" data-mark="Portada">
+<style>
+.cover{background:var(--navy);color:#fff;padding:34px 34px 30px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cover .lg{width:118px;margin-top:4px}
+.cover .k{font-weight:800;font-size:13px;color:var(--gold);margin-top:10px}
+.cover h1{font:800 50px/.98 'Baloo 2',sans-serif;margin:8px 0 6px;color:var(--gold)}
+.cover .sub{font-size:16px;line-height:1.35;max-width:32ch;margin:0 0 6px}
+.cover .who{margin-top:auto;font-size:13.5px;line-height:1.45;opacity:.95}
+.cover .who b{color:var(--gold)}
+.cover .yr{display:inline-block;background:var(--gold);color:var(--navy2);font:800 17px 'Baloo 2',sans-serif;border-radius:999px;padding:3px 16px;margin:8px 0}
+</style>
+<img class="lg" src="logo.png" alt="Insignia de la escuela">
+<div class="k">Taller interdisciplinario · 7° y 8° básico</div>
+<h1>Puentes sin Fronteras</h1>
+<p class="sub">Del tiempo libre al tiempo con sentido: Formación Ciudadana, Ética Medioambiental e Interculturalidad para quienes no participan en Religión</p>
+<svg class="ill" viewBox="0 0 400 120" aria-hidden="true" style="max-width:330px">
+<path d="M0 104 Q50 92 100 104 T200 104 T300 104 T400 104 V120 H0Z" fill="#3fb0c2"/>
+<path d="M0 112 Q50 100 100 112 T200 112 T300 112 T400 112 V120 H0Z" fill="#2a8fa3"/>
+<path d="M40 100 Q200 -10 360 100" fill="none" stroke="#f5c042" stroke-width="9" stroke-linecap="round"/>
+<path d="M40 100 H360" stroke="#f5c042" stroke-width="7"/>
+<g stroke="#f5c042" stroke-width="4">
+<line x1="90" y1="100" x2="90" y2="62"/><line x1="140" y1="100" x2="140" y2="42"/><line x1="200" y1="100" x2="200" y2="36"/><line x1="260" y1="100" x2="260" y2="42"/><line x1="310" y1="100" x2="310" y2="62"/></g>
+<g><circle cx="150" cy="82" r="7" fill="#e0453f"/><rect x="144" y="89" width="12" height="11" rx="3" fill="#e0453f"/>
+<circle cx="182" cy="82" r="7" fill="#fff"/><rect x="176" y="89" width="12" height="11" rx="3" fill="#fff"/>
+<circle cx="214" cy="82" r="7" fill="#3fb0c2"/><rect x="208" y="89" width="12" height="11" rx="3" fill="#3fb0c2"/>
+<circle cx="246" cy="82" r="7" fill="#f5c042"/><rect x="240" y="89" width="12" height="11" rx="3" fill="#f5c042"/></g>
+</svg>
+<span class="yr">Propuesta 2027</span>
+<div class="who">Escuela Básica <b>“Julia Herrera Varas”</b> · Mejillones<br>Autora: María José Rojas Villa · Profesora guía: Dra. Nielka Rojas González<br>Seminario de Grado · Licenciatura en Educación · Universidad Católica del Norte</div>
+</section>
+
+<!-- 2 ÍNDICE -->
+<section class="pg" data-mark="Índice">
+<div class="run"><span>Índice</span><span>Puentes sin Fronteras</span></div>
+<h2>Lo que encontrarás</h2>
+<nav class="toc">
+<a data-go="Nombre">Un nombre con sentido<span>3</span></a>
+<a data-go="Reseña">Nuestra escuela: reseña<span>4</span></a>
+<a data-go="Antecedentes">Antecedentes del problema<span>6</span></a>
+<a data-go="Pregunta">Eje: preguntas de investigación<span>9</span></a>
+<a data-go="Objetivos">Objetivo general y específicos<span>10</span></a>
+<a data-go="Marco">Marco teórico: la propuesta en 4 libros<span>12</span></a>
+<a class="lb" data-go="Libro 1" style="--cd:#8a5f00">Libro 1 · Formación Ciudadana<span>15</span></a>
+<a class="lb" data-go="Libro 2" style="--cd:#b02e29">Libro 2 · Ética y Derechos<span>21</span></a>
+<a class="lb" data-go="Libro 3" style="--cd:#0f7586">Libro 3 · Ética Medioambiental<span>27</span></a>
+<a class="lb" data-go="Libro 4" style="--cd:#2a46a8">Libro 4 · Interculturalidad<span>33</span></a>
+<a data-go="Validación">Validación por expertos<span>39</span></a>
+<a data-go="Propuesta 2027">Propuesta de mejora 2027<span>41</span></a>
+<a data-go="Conclusión">Conclusión<span>43</span></a>
+<a data-go="Referencias">Referencias<span>44</span></a>
+</nav>
+<p class="note" style="margin-top:10px">Toca cualquier título para saltar a esa página.</p>
+<div class="folio"></div>
+</section>
+
+<!-- 3 NOMBRE -->
+<section class="pg" data-mark="Nombre">
+<div class="run"><span>Presentación</span><span>Un nombre con sentido</span></div>
+<h2>¿Por qué “Puentes sin Fronteras”?</h2>
+<p>El nombre nace del lema de nuestra escuela, <b>“Escuela sin fronteras para una educación sin límites”</b>, y de lo que busca este taller: tender puentes.</p>
+<div class="card"><b class="t">Puente entre tiempos</b>Convierte los 90 minutos semanales del bloque de Religión, que hoy son “tiempo muerto” para quienes están eximidos, en un tiempo con sentido formativo.</div>
+<div class="card"><b class="t">Puente entre asignaturas</b>Une Historia, Geografía y Ciencias Sociales, Orientación y Ciencias Naturales con los Objetivos de Aprendizaje Transversales y la Ley N.° 20.911.</div>
+<div class="card"><b class="t">Puente entre personas</b>Reconoce a familias laicas, de otros credos y migrantes, para que nadie quede fuera de la jornada escolar.</div>
+<p class="note">El taller fue diseñado y validado por 9 docentes expertos durante el Seminario de Grado. Este flipbook lo presenta listo para implementarse en 2027.</p>
+<div class="folio"></div>
+</section>
+
+<!-- 4 RESEÑA -->
+<section class="pg" data-mark="Reseña">
+<style>
+.tl{list-style:none;padding:0;margin:0;border-left:4px solid var(--gold);margin-left:8px}
+.tl li{position:relative;padding:0 0 10px 18px}
+.tl li::before{content:"";position:absolute;left:-11px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid var(--gold)}
+.tl b{display:block;font:700 18px/1.1 'Baloo 2',sans-serif;color:var(--navy)}
+</style>
+<div class="run"><span>Nuestra escuela</span><span>Reseña</span></div>
+<h2>Más de un siglo educando en Mejillones</h2>
+<ul class="tl">
+<li><b>1910</b>El 20 de mayo nace como Escuela Elemental N.° 27 de Mejillones, por Decreto Supremo N.° 3.077 del Ministerio de Instrucción Pública.</li>
+<li><b>Años después</b>Pasa a llamarse Escuela de Niñas N.° 20.</li>
+<li><b>1978</b>Con la creación de la carrera docente, se denomina Escuela Básica F‑99.</li>
+<li><b>1989</b>Por Decreto Exento N.° 159 (23 de octubre), y gracias a la comunidad escolar, recibe el nombre de <b style="display:inline;font:inherit;color:var(--navy)">“Julia Herrera Varas”</b>, en homenaje a una destacada maestra de la comuna.</li>
+<li><b>Hoy</b>Depende del Departamento de Administración Educacional de la Ilustre Municipalidad de Mejillones.</li>
+</ul>
+<p class="note">Fuente: sitio web de la Escuela Julia Herrera Varas, sección Reseña.</p>
+<div class="folio"></div>
+</section>
+
+<!-- 5 ESCUELA HOY -->
+<section class="pg">
+<style>
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat div{background:var(--navy);color:#fff;border-radius:12px;padding:9px 12px}
+.stat b{display:block;font:800 30px/1 'Baloo 2',sans-serif;color:var(--gold)}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font:700 16px 'Baloo 2',sans-serif;margin:6px 0 10px}
+.pil div{background:var(--gold);color:var(--navy2);border-radius:10px;padding:8px 2px}
+</style>
+<div class="run"><span>Nuestra escuela</span><span>La escuela hoy</span></div>
+<h2>Una escuela donde cabemos todos</h2>
+<div class="stat">
+<div><b>1.000</b>estudiantes</div>
+<div><b>32</b>cursos</div>
+<div><b>19</b>cursos de Educación Básica</div>
+<div><b>11</b>cursos de Pre‑kínder y Kínder, más 2 de Educación Especial</div>
+</div>
+<h3>Sellos del PEI 2024–2026</h3>
+<p><span class="chip o">Aquí cabemos todos</span><span class="chip o">Amistad sobre las diferencias</span><span class="chip o">Igualdad de oportunidades</span></p>
+<h3>Cuatro pilares formativos</h3>
+<div class="pil"><div>Ser</div><div>Conocer</div><div>Convivir</div><div>Hacer</div></div>
+<p class="note">El PEI se elaboró de forma participativa con docentes, asistentes de la educación, madres, padres y apoderados.</p>
+<div class="folio"></div>
+</section>
+
+<!-- 6 ANTECEDENTES -->
+<section class="pg" data-mark="Antecedentes">
+<style>
+.hb{margin:4px 0 12px}
+.hb .r{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:7px;font-size:13.5px;font-weight:700}
+.hb .r div{height:28px;border-radius:6px;color:#fff;font-weight:800;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+</style>
+<div class="run"><span>1. Antecedentes</span><span>Desde la práctica profesional</span></div>
+<h2>Lo que observamos en 7° y 8° básico</h2>
+<p>Durante la práctica profesional se constató que quienes están eximidos de Religión, ejerciendo su derecho a la libertad de conciencia, viven ese bloque como <b>“tiempo muerto”</b>: dibujo libre, adelantar tareas o esperar en espacios comunes, sin una alternativa planificada.</p>
+<h3>¿Cómo se distribuyen? (registro de matrícula 2026)</h3>
+<div class="hb">
+<div class="r">Católica<div style="width:56.1%;background:var(--navy)">142 · 56,1 %</div></div>
+<div class="r">Evangélica<div style="width:30%;background:#3fb0c2">76 · 30,0 %</div></div>
+<div class="r">Eximidos<div style="width:13.8%;min-width:118px;background:var(--red)">35 · 13,8 %</div></div>
+</div>
+<div class="card"><b class="t">35 estudiantes sin alternativa</b>Un grupo significativo que necesita una respuesta pedagógica formal, coherente con un PEI que pide aprovechar cada minuto, innovar e incluir la diversidad.</div>
+<div class="folio"></div>
+</section>
+
+<!-- 7 PLANTEAMIENTO -->
+<section class="pg">
+<div class="run"><span>1.1 Planteamiento y propósitos de la indagación</span><span></span></div>
+<h2>Tres problemas que no pueden esperar</h2>
+<p>Durante los <b>90 minutos semanales</b> de Religión, los eximidos van a la biblioteca o al patio con supervisión informal. La exención se transforma en exclusión pasiva:</p>
+<div class="step"><i>1</i><div><b>Tiempo escolar desaprovechado.</b> Contradice el mandato del PEI de usar cada minuto para recuperar aprendizajes tras la pandemia.</div></div>
+<div class="step"><i>2</i><div><b>Segregación pasiva e invisibilidad cultural.</b> Separar sin ofrecer una experiencia equivalente excluye e invisibiliza los saberes de familias laicas y migrantes.</div></div>
+<div class="step"><i>3</i><div><b>Clima escolar distorsionado.</b> Al verse como “hora libre”, estudiantes inscritos en Religión piden eximirse por descanso y no por convicción.</div></div>
+<div class="card line"><b class="t">Propósito</b>Transformar ese espacio con un taller interdisciplinario de cuatro sesiones en Formación Ciudadana, Ética Medioambiental e Interculturalidad, alineado con la Ley N.° 20.911 y los valores del PEI: respeto, solidaridad, generosidad, justicia y cuidado ambiental.</div>
+<div class="folio"></div>
+</section>
+
+<!-- 8 ARQUITECTURAS -->
+<section class="pg">
+<style>.arq{display:grid;gap:8px}.arq div{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;align-items:center;background:var(--cl);border-radius:12px;padding:9px 12px}.arq b{font:800 18px/1.1 'Baloo 2',sans-serif;color:var(--navy);text-align:center}</style>
+<div class="run"><span>1.1 Planteamiento y propósitos</span><span>Enfoque</span></div>
+<h2>Mirar la práctica para transformarla</h2>
+<p>La propuesta se apoya en la <b>Investigación Acción Participativa Crítica</b> (Kemmis, McTaggart y Nixon, 2014): investigar en la escuela es impulsar cambios reflexivos desde la propia práctica docente.</p>
+<p>Según la teoría de las <b>arquitecturas de la práctica</b>, el bloque de Religión cambia en tres dimensiones a la vez:</p>
+<div class="arq">
+<div><b>Dichos</b><span>Dejar de ver la exención como un trámite y entenderla como un espacio legítimo de formación ética, ciudadana e intercultural.</span></div>
+<div><b>Hechos</b><span>Reemplazar la improvisación por actividades estructuradas, participativas y articuladas con el currículo.</span></div>
+<div><b>Relaciones</b><span>Reconocer la diversidad del curso, favorecer una convivencia equitativa y abrir la puerta a las familias.</span></div>
+</div>
+<div class="folio"></div>
+</section>
+
+<!-- 9 PREGUNTA -->
+<section class="pg" data-mark="Pregunta">
+<style>.bigq{background:var(--navy);color:#fff;border-radius:16px;padding:18px 18px;margin:4px 0 14px;position:relative}.bigq::before{content:"?";position:absolute;right:14px;top:-8px;font:800 80px/1 'Baloo 2',sans-serif;color:var(--gold);opacity:.9}.bigq b{color:var(--gold);font:700 15px 'Baloo 2',sans-serif;display:block;margin-bottom:4px}.bigq p{font:600 17px/1.4 Nunito,sans-serif;margin:0;padding-right:40px}</style>
+<div class="run"><span>Eje de la investigación</span><span>Preguntas</span></div>
+<h2>La pregunta que guía todo</h2>
+<div class="bigq"><b>Pregunta de investigación</b><p>¿Qué características pedagógicas y curriculares debe reunir un taller interdisciplinario de Formación Ciudadana, Ética Medioambiental e Interculturalidad para constituir una alternativa formativa pertinente para estudiantes de 7.° y 8.° básico eximidos de Religión?</p></div>
+<h3>Preguntas específicas</h3>
+<div class="step"><i>1</i><div>¿Cómo se articulan los Objetivos de Aprendizaje de Historia, Orientación y Ciencias Naturales con los OAT y el Plan de Formación Ciudadana (Ley N.° 20.911) para estructurar un taller inclusivo y respetuoso de la diversidad?</div></div>
+<div class="step"><i>2</i><div>¿Qué valoraciones, aprendizajes y cambios en la percepción de inclusión, convivencia y participación familiar emergen tras implementar una propuesta de cuatro semanas con el grupo eximido?</div></div>
+<div class="folio"></div>
+</section>
+
+<!-- 10 OBJETIVO GENERAL -->
+<section class="pg" data-mark="Objetivos">
+<div class="run"><span>1.2 Objetivos</span><span>Objetivo general</span></div>
+<h2>Objetivo general</h2>
+<div class="goal"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f5c042"/><circle cx="20" cy="20" r="12" fill="#14247e"/><circle cx="20" cy="20" r="6" fill="#e0453f"/></svg><div><b>Diseñar y validar</b>un taller interdisciplinario de Formación Ciudadana, Ética Medioambiental e Interculturalidad, a partir del reconocimiento de la realidad cultural y religiosa de las familias, dirigido a estudiantes eximidos de Religión en 7° y 8° básico.</div></div>
+<h3>Para promover…</h3>
+<div class="grid2">
+<div class="card"><b class="t">Tiempo con sentido</b>Aprovechamiento formativo del tiempo escolar.</div>
+<div class="card"><b class="t">Diálogo</b>Conversación respetuosa entre distintas visiones.</div>
+<div class="card"><b class="t">Participación</b>Responsable y democrática.</div>
+<div class="card"><b class="t">Inclusión</b>Que nadie quede fuera de la jornada.</div>
+</div>
+<div class="folio"></div>
+</section>
+
+<!-- 11 OBJETIVOS ESPECÍFICOS -->
+<section class="pg">
+<div class="run"><span>1.2 Objetivos</span><span>Objetivos específicos</span></div>
+<h2>Objetivos específicos</h2>
+<div class="step"><i>1</i><div><b>Analizar</b> los objetivos curriculares de formación ciudadana, ética medioambiental e interculturalidad para 7° y 8° básico.</div></div>
+<div class="step"><i>2</i><div><b>Diseñar</b> actividades y recursos que articulen los OA de Historia, Geografía y Ciencias Sociales, Ciencias Naturales y Orientación con los OAT y el Plan de Formación Ciudadana (Ley N.° 20.911), en un taller participativo de cuatro semanas acorde a la edad.</div></div>
+<h3>1.3 ¿Por qué es necesario?</h3>
+<div class="grid2">
+<div class="card line"><b class="t">Decreto N.° 924</b>Garantiza a las familias el derecho a eximir a sus hijos de Religión.</div>
+<div class="card line"><b class="t">Ley N.° 20.911</b>Exige un Plan de Formación Ciudadana para <i>toda</i> la comunidad escolar.</div>
+</div>
+<p>Entre ambas normas queda un vacío: nadie define qué aprende quien se exime. Este taller lo llena y pone en práctica los pilares del PEI: <b>Ser, Conocer, Convivir y Hacer</b>.</p>
+<div class="folio"></div>
+</section>
+
+<!-- 12 MARCO INTRO -->
+<section class="pg" data-mark="Marco">
+<style>.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}.four div{border-radius:12px;padding:10px 12px;color:#fff;font-size:13.5px;line-height:1.35}.four b{display:block;font:800 17px/1.1 'Baloo 2',sans-serif;margin-bottom:2px}</style>
+<div class="run"><span>2. Marco teórico</span><span>El corazón de la propuesta</span></div>
+<h2>La propuesta de mejora en 4 libros</h2>
+<p>El marco teórico es la base de la mejora. Cada libro une un eje teórico con un taller de 90 minutos para quienes no participan en Religión.</p>
+<div class="four">
+<div style="background:#f5c042;color:#0a1450"><b>Libro 1</b>Formación Ciudadana · “Del espacio libre al espacio con sentido”</div>
+<div style="background:#e0453f"><b>Libro 2</b>Ética y Derechos · “Balanzas de decisiones”</div>
+<div style="background:#0f7586"><b>Libro 3</b>Ética Medioambiental · “Conflictos socioambientales”</div>
+<div style="background:#3f63d6"><b>Libro 4</b>Interculturalidad · “Voces, memorias y cultura”</div>
+</div>
+<h3>Cuatro criterios pedagógicos</h3>
+<p><span class="chip">Intención formativa explícita</span><span class="chip">Respeto a la diversidad y laicidad</span><span class="chip">Integración interdisciplinaria</span><span class="chip">Metodologías activas y dialógicas</span></p>
+<p class="note">Cada sesión tiene inicio, desarrollo y cierre reflexivo, sin “relleno” (Galioto y Bellolio, 2024).</p>
+<div class="folio"></div>
+</section>
+
+<!-- 13 RELIGIÓN EN CHILE -->
+<section class="pg">
+<div class="run"><span>2.1 Enfoque curricular de la religión en Chile</span><span></span></div>
+<h2>Religión: optativa, pero el tiempo no puede quedar vacío</h2>
+<p>El <b>Decreto Supremo N.° 924 (1983)</b> obliga a ofrecer dos horas semanales de Religión, optativas, evaluadas con conceptos y con programas de cada credo aprobados por el Mineduc. La <b>Ley General de Educación</b> resguarda la libertad de conciencia del estudiantado.</p>
+<p>La literatura advierte tensiones ante un aula cada vez más plural: más jóvenes “sin religión” y tiempos improductivos para los eximidos (Baeza e Imbarack, 2023; Galioto y Bellolio, 2024).</p>
+<h3>Puentes curriculares legítimos</h3>
+<div class="card"><span class="chip">HI07 OA 19</span> Valorar la diversidad como riqueza cultural: aportes religiosos, lingüísticos y científicos.</div>
+<div class="card"><span class="chip">HI07 OA 21</span> Convivencia y conflicto entre culturas, y su resolución pacífica.</div>
+<div class="card"><span class="chip">HI08 OA 18</span> Comprender los derechos humanos y ciudadanos.</div>
+<div class="folio"></div>
+</section>
+
+<!-- 14 INTERDISCIPLINAR -->
+<section class="pg">
+<div class="run"><span>2.5 La importancia del trabajo interdisciplinar</span><span></span></div>
+<h2>Ninguna asignatura sola basta</h2>
+<p>Convivir, cuidar el entorno y respetar la diversidad son problemas complejos. La interdisciplinariedad no suma contenidos: articula objetivos en torno a un problema común (Díaz y Carrillo, 2023).</p>
+<div class="tw"><table class="tbl">
+<tr><th>Asignatura</th><th>Aporte al taller</th></tr>
+<tr><td><b>Historia, Geografía y Cs. Sociales</b></td><td>Marco de derechos humanos, pluralismo, laicidad y convivencia democrática.</td></tr>
+<tr><td><b>Orientación</b></td><td>Herramientas socioemocionales: diálogo, empatía, resolución pacífica y análisis de dilemas.</td></tr>
+<tr><td><b>Ciencias Naturales</b></td><td>Comprensión ecológica y responsabilidad frente al entorno.</td></tr>
+</table></div>
+<h3>Dimensiones de los OAT</h3>
+<p><span class="chip o">Ético‑moral</span> bien común y dignidad de cada persona.<br><span class="chip o">Sociocultural e intercultural</span> valorar identidades y reducir estereotipos.<br><span class="chip o">Ciudadana</span> participación informada y justicia social y ambiental.</p>
+<div class="folio"></div>
+</section>
+
+<!-- ================= LIBRO 1 ================= -->
+<section class="pg" data-b="1" data-mark="Libro 1">
+<div class="bk">
+<div class="n">Libro 1</div>
+<h2>Formación Ciudadana</h2>
+<p>La escuela como primer espacio para practicar la democracia.</p>
+<svg class="ill" viewBox="0 0 400 220" aria-hidden="true">
+<rect x="20" y="170" width="360" height="40" rx="8" fill="#e2a91f"/>
+<rect x="120" y="80" width="160" height="96" rx="6" fill="#fff"/>
+<path d="M110 84 L200 34 L290 84Z" fill="#14247e"/>
+<rect x="186" y="128" width="28" height="48" rx="3" fill="#14247e"/>
+<g fill="#3fb0c2"><rect x="138" y="100" width="26" height="22" rx="3"/><rect x="236" y="100" width="26" height="22" rx="3"/></g>
+<line x1="200" y1="34" x2="200" y2="6" stroke="#14247e" stroke-width="4"/><path d="M200 6 h26 l-6 7 6 7 h-26z" fill="#e0453f"/>
+<g><path d="M56 150 a16 16 0 1 1 32 0 c0 12 -16 26 -16 26 s-16 -14 -16 -26z" fill="#e0453f"/><circle cx="72" cy="150" r="6" fill="#fff"/></g>
+<g><path d="M312 140 a16 16 0 1 1 32 0 c0 12 -16 26 -16 26 s-16 -14 -16 -26z" fill="#14247e"/><circle cx="328" cy="140" r="6" fill="#fff"/></g>
+<g><path d="M300 50 a14 14 0 1 1 28 0 c0 10 -14 22 -14 22 s-14 -12 -14 -22z" fill="#3fb0c2"/><circle cx="314" cy="50" r="5" fill="#fff"/></g>
+<path d="M72 176 Q140 200 200 186 T328 166" fill="none" stroke="#14247e" stroke-width="3" stroke-dasharray="6 6"/>
+</svg>
+<div class="act">Taller 1<b>Del espacio libre al espacio con sentido</b>Mapeo de la convivencia en el patio, la sala y el casino.</div>
+</div>
+</section>
+
+<section class="pg" data-b="1">
+<div class="run"><span>Libro 1 · Formación Ciudadana</span><span>Fundamento</span></div>
+<h2>De la educación cívica a la vida democrática</h2>
+<p>En Chile, la Formación Ciudadana pasó de una educación cívica tradicional a un enfoque integral: participación, ejercicio de derechos y convivencia. La <b>Ley N.° 20.911 (2016)</b> exige planes transversales para una cultura ética, crítica y pluralista.</p>
+<div class="card"><b class="t">La escuela enseña democracia… conviviendo</b>La investigación nacional muestra que el debate abierto y la participación real fortalecen actitudes democráticas; segmentar estudiantes o dejar tiempos sin intención la debilitan (Cox et al., 2014).</div>
+<div class="card line"><b class="t">Religión y ciudadanía: preguntas compartidas</b>Ambas abordan el sentido de la existencia, los valores comunes y el bien común. La formación ciudadana traduce esas convicciones en deliberación pública y responsabilidad social.</div>
+<p><b>Idea fuerza:</b> convertir el bloque de exención en una experiencia concreta de aprendizaje democrático.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="1">
+<div class="run"><span>Libro 1 · Formación Ciudadana</span><span>Ficha docente</span></div>
+<h2>Ficha del taller 1</h2>
+<dl class="fic">
+<dt>Asignaturas</dt><dd><span class="chip">Orientación</span><span class="chip">Formación Ciudadana</span></dd>
+<dt>Nivel</dt><dd>7° y 8° básico · tríos fijos</dd>
+<dt>OA</dt><dd><b>OR 07/08 OA 08:</b> elaborar acuerdos de forma democrática.</dd>
+<dt>Ley 20.911</dt><dd>Desarrollar una cultura democrática y ética en la escuela.</dd>
+<dt>OAT</dt><dd><b>Dimensión ciudadana:</b> participación informada y práctica democrática.</dd>
+<dt>Objetivo</dt><dd>Analizar prácticas de convivencia y participación en espacios escolares compartidos, mediante la observación, el registro y el diálogo, para proponer acuerdos justos e inclusivos.</dd>
+<dt>Materiales</dt><dd>Guía impresa, papelógrafo y plumones.</dd>
+<dt>Evaluación</dt><dd>Lista de cotejo: distingue prácticas, respeta el anonimato y propone un compromiso viable.</dd>
+</dl>
+<div class="time" style="margin-top:12px"><div class="i" style="width:22%">Inicio 20′</div><div class="d" style="width:50%">Desarrollo 45′</div><div class="c" style="width:28%">Cierre 25′</div></div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="1">
+<div class="run"><span>Guía del estudiante · Taller 1</span><span>7° y 8° básico</span></div>
+<h2>Misión: exploradores de la convivencia</h2>
+<div class="goal"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f5c042"/><path d="M12 20l6 6 11-12" stroke="#14247e" stroke-width="4" fill="none"/></svg><div><b>Hoy vamos a…</b>descubrir cómo convivimos en el patio, la sala y el casino, para proponer acuerdos justos donde nadie quede fuera.</div></div>
+<div class="card line"><b class="t">Regla de oro: anonimato</b>Observa situaciones, no personas. Sin nombres: escribe “un estudiante” o “un grupo”.</div>
+<p style="font-size:13.5px"><span class="chip">1</span>Formen <b>tríos</b>: quien registra, quien observa, quien reporta. <span class="chip">2</span>Recorran cada espacio. <span class="chip">3</span>Escriban un <b>compromiso de curso</b>.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Espacio</th><th>¿Cómo se acuerda?</th><th>¿Cómo se tratan las diferencias?</th><th>¿Qué suma o resta?</th></tr>
+<tr><td><b>Patio o multicancha</b></td><td></td><td></td><td></td></tr>
+<tr><td><b>Sala de clases</b></td><td></td><td></td><td></td></tr>
+<tr><td><b>Casino o descanso</b></td><td></td><td></td><td></td></tr>
+</table></div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="1">
+<div class="run"><span>Guía del estudiante · Taller 1</span><span>Diálogo y cierre</span></div>
+<h2>Del mapa al acuerdo</h2>
+<img class="pic" src="img3.jpg" alt="Estudiantes conversando en grupo alrededor de una mesa" style="height:125px">
+<div class="q">1. A partir de lo observado, ¿cómo el diálogo y escuchar opiniones diversas nos ayudan a resolver diferencias y llegar a acuerdos legítimos?</div>
+<div class="lines"></div><div class="lines" style="margin-bottom:10px"></div>
+<div class="q">2. Elijan un espacio: ¿qué compromiso concreto puede asumir el curso para transformarlo en un espacio con sentido, donde nadie quede excluido?</div>
+<div class="card" style="text-align:center"><b class="t">Nuestro compromiso</b>“En el ______________ nos comprometemos a ______________________________”</div>
+<p class="note"><b>Cierre:</b> plenario y firma simbólica de los acuerdos en el papelógrafo del curso.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="1">
+<div class="run"><span>Libro 1 · Formación Ciudadana</span><span>Evaluación y rol docente</span></div>
+<h2>Lista de cotejo del taller 1</h2>
+<div class="tw"><table class="tbl">
+<tr><th>Indicador</th><th style="width:52px">Sí</th><th style="width:52px">No</th></tr>
+<tr><td>Distingue prácticas que suman respeto de las que generan exclusión.</td><td></td><td></td></tr>
+<tr><td>Separa cómo se toman acuerdos de cómo se tratan las diferencias.</td><td></td><td></td></tr>
+<tr><td>Respeta el anonimato: no registra nombres de compañeros.</td><td></td><td></td></tr>
+<tr><td>Propone un compromiso concreto y viable para un espacio.</td><td></td><td></td></tr>
+<tr><td>Escucha y considera opiniones distintas en el plenario.</td><td></td><td></td></tr>
+</table></div>
+<h3>Rol docente: mediar, no dictar</h3>
+<div class="step"><i>1</i><div><b>Inicio:</b> activa ideas previas, forma los tríos y explica la regla de anonimato.</div></div>
+<div class="step"><i>2</i><div><b>Desarrollo:</b> acompaña el recorrido y hace preguntas que profundicen.</div></div>
+<div class="step"><i>3</i><div><b>Cierre:</b> modera el plenario y cuida que todas las voces sean escuchadas.</div></div>
+<div class="folio"></div>
+</section>
+
+<!-- ================= LIBRO 2 ================= -->
+<section class="pg" data-b="2" data-mark="Libro 2">
+<div class="bk">
+<div class="n">Libro 2</div>
+<h2>Ética y Derechos</h2>
+<p>Decidir pensando en las personas, en sus derechos y en el bien común.</p>
+<svg class="ill" viewBox="0 0 400 220" aria-hidden="true">
+<rect x="150" y="196" width="100" height="14" rx="6" fill="#14247e"/>
+<rect x="192" y="40" width="16" height="160" fill="#14247e"/>
+<circle cx="200" cy="34" r="14" fill="#f5c042"/>
+<line x1="70" y1="62" x2="330" y2="50" stroke="#14247e" stroke-width="8" stroke-linecap="round"/>
+<g stroke="#fff" stroke-width="3"><line x1="80" y1="62" x2="44" y2="140"/><line x1="80" y1="62" x2="116" y2="140"/><line x1="320" y1="50" x2="284" y2="122"/><line x1="320" y1="50" x2="356" y2="122"/></g>
+<path d="M34 140 h92 a46 20 0 0 1 -92 0z" fill="#fff"/>
+<path d="M274 122 h92 a46 20 0 0 1 -92 0z" fill="#f5c042"/>
+<text x="80" y="134" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#e0453f">A</text>
+<text x="320" y="116" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#14247e">B</text>
+</svg>
+<div class="act">Taller 2<b>Balanzas de decisiones</b>Un dilema de exclusión en un trabajo grupal.</div>
+</div>
+</section>
+
+<section class="pg" data-b="2">
+<div class="run"><span>Libro 2 · Ética y Derechos</span><span>Fundamento</span></div>
+<h2>La dimensión ética de convivir</h2>
+<p>La dimensión ético‑moral de los OAT promueve evaluar las propias acciones, buscar el bien común y reconocer la dignidad de cada persona.</p>
+<div class="card"><b class="t">Derechos humanos como base</b>Historia, Geografía y Ciencias Sociales aporta el marco normativo de derechos humanos y deberes ciudadanos para analizar situaciones cotidianas.</div>
+<div class="card"><b class="t">Resolver sin violencia</b>Orientación entrega herramientas para la empatía, la escucha y la resolución pacífica de conflictos en un clima de aula seguro.</div>
+<div class="card line"><b class="t">Valores compartidos</b>Dignidad humana, respeto al prójimo, solidaridad y justicia: presentes en la educación religiosa y en la formación ciudadana, sin vulnerar la libertad de conciencia.</div>
+<p><b>Idea fuerza:</b> quien observa una injusticia también tiene una responsabilidad ciudadana.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="2">
+<div class="run"><span>Libro 2 · Ética y Derechos</span><span>Ficha docente</span></div>
+<h2>Ficha del taller 2</h2>
+<dl class="fic">
+<dt>Asignaturas</dt><dd><span class="chip">Historia</span><span class="chip">Orientación</span></dd>
+<dt>Nivel</dt><dd>7° y 8° básico · equipos de 4</dd>
+<dt>OA</dt><dd><b>HI08 OA 18:</b> derechos humanos y ciudadanos.<br><b>OR 07/08 OA 06:</b> resolución pacífica de conflictos.</dd>
+<dt>Actitud</dt><dd>OAA F (Historia, Geografía y Cs. Sociales).</dd>
+<dt>OAT</dt><dd><b>Dimensión ético‑moral:</b> bien común y dignidad de cada persona.</dd>
+<dt>Objetivo</dt><dd>Analizar un dilema de convivencia, evaluando consecuencias individuales y colectivas y los derechos involucrados, para proponer una solución inclusiva, dialogada y justa.</dd>
+<dt>Evaluación</dt><dd>Rúbrica de 3 niveles: efectos identificados, empatía y criterios del acuerdo.</dd>
+</dl>
+<div class="time" style="margin-top:12px"><div class="i" style="width:20%">Inicio 15′</div><div class="d" style="width:52%">Desarrollo 50′</div><div class="c" style="width:28%">Cierre 25′</div></div>
+<p class="note">Inicio: pregunta activadora y lectura del caso. Cierre: dramatización breve y reflexión sobre empatía.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="2">
+<style>.cast{display:flex;gap:10px;justify-content:center;margin:6px 0 10px}.cast div{text-align:center;font-size:13px;font-weight:800}.cast span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin:0 auto 3px;color:#fff;font:800 20px 'Baloo 2',sans-serif}</style>
+<div class="run"><span>Guía del estudiante · Taller 2</span><span>El caso</span></div>
+<h2>El dilema del trabajo grupal</h2>
+<div class="goal"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e0453f"/><path d="M8 18h24M20 10v20M12 18l-4 8h8zM28 18l-4 8h8z" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><b>Hoy vamos a…</b>poner en la balanza dos decisiones frente a un caso de exclusión para crear juntos un acuerdo justo.</div></div>
+<div class="cast"><div><span style="background:#e0453f">S</span>Sofía</div><div><span style="background:#14247e">M</span>Martín</div><div><span style="background:#0f7586">C</span>Camila</div><div><span style="background:#f5c042;color:#0a1450">M</span>Matías</div></div>
+<div class="card">En 8° básico se arma un proyecto evaluado en grupos de cuatro. Sofía, Martín y Camila, amigos cercanos, se juntan de inmediato. <b>Matías</b>, que llegó este año a la comuna, pide sumarse.<br><br>Martín y Camila lo rechazan: no lo conocen, quieren asegurar una buena nota y creen que los atrasará. Sofía se siente incómoda, pero calla para no discutir. Matías queda solo.</div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="2">
+<div class="run"><span>Guía del estudiante · Taller 2</span><span>La balanza</span></div>
+<h2>Pesemos las decisiones</h2>
+<div class="tw"><table class="tbl">
+<tr><th>Decisión</th><th>Consecuencias individuales</th><th>Consecuencias para el curso</th><th>Derechos y deberes</th></tr>
+<tr><td><b>A.</b> Mantener la exclusión de Matías</td><td></td><td></td><td></td></tr>
+<tr><td><b>B.</b> Integrarlo con normas claras de trabajo</td><td></td><td></td><td></td></tr>
+</table></div>
+<div class="q">a. Ponte en el lugar de Matías: ¿cómo afecta esto su derecho a sentirse parte de la comunidad y su rendimiento?</div>
+<div class="q">b. ¿Qué responsabilidad ciudadana tiene Sofía al ser testigo de una acción injusta?</div>
+<div class="card line"><b class="t">Nuestro acuerdo debe incluir</b>
+<span class="chip">Responsabilidades de cada integrante</span><span class="chip">Turnos de trabajo</span><span class="chip">Normas de respeto</span></div>
+<div class="lines"></div><div class="lines"></div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="2">
+<div class="run"><span>Libro 2 · Ética y Derechos</span><span>Evaluación</span></div>
+<h2>¿Cómo sabremos que aprendimos?</h2>
+<div class="tw"><table class="tbl">
+<tr><th>Criterio</th><th>Inicial</th><th>Intermedio</th><th>Logrado</th></tr>
+<tr><td><b>Efectos</b></td><td>Nombra una consecuencia.</td><td>Distingue efectos individuales o colectivos.</td><td>Compara efectos individuales y colectivos en A y B.</td></tr>
+<tr><td><b>Empatía</b></td><td>Describe la situación.</td><td>Considera a Matías.</td><td>Integra las perspectivas de Matías y Sofía.</td></tr>
+<tr><td><b>Acuerdo</b></td><td>Propone una idea general.</td><td>Incluye 2 de los 3 criterios.</td><td>Incluye responsabilidades, turnos y normas de respeto.</td></tr>
+</table></div>
+<p class="note">Rúbrica de 3 niveles propuesta a partir de los criterios de la guía actualizada; los descriptores pueden ajustarse con UTP.</p>
+<div class="card"><b class="t">Cierre en escena</b>Cada equipo dramatiza en dos minutos su acuerdo. El curso comenta: ¿qué cambió cuando alguien se atrevió a hablar?</div>
+<div class="folio"></div>
+</section>
+
+<!-- ================= LIBRO 3 ================= -->
+<section class="pg" data-b="3" data-mark="Libro 3">
+<div class="bk">
+<div class="n">Libro 3</div>
+<h2>Ética Medioambiental</h2>
+<p>Cuidar la casa común, desde la costa de Mejillones.</p>
+<svg class="ill" viewBox="0 0 400 220" aria-hidden="true">
+<circle cx="320" cy="56" r="30" fill="#f5c042"/>
+<path d="M0 120 L70 70 L130 110 L190 60 L260 120Z" fill="#0f7586"/>
+<path d="M0 150 Q50 134 100 150 T200 150 T300 150 T400 150 V220 H0Z" fill="#14247e"/>
+<path d="M0 170 Q50 154 100 170 T200 170 T300 170 T400 170 V220 H0Z" fill="#2a46a8"/>
+<path d="M0 190 Q50 176 100 190 T200 190 T300 190 T400 190" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+<rect x="300" y="100" width="8" height="40" fill="#fff"/><path d="M304 100 c-30 -6 -30 -34 0 -40 c30 6 30 34 0 40z" fill="#2c8a4a"/>
+<g transform="translate(110 86)"><circle r="26" fill="#fff"/><path d="M-12 -6 a14 14 0 0 1 22 -6 l4 -6 l2 14 l-14 -2 l5 -4 a8 8 0 0 0 -13 4z M12 6 a14 14 0 0 1 -22 6 l-4 6 l-2 -14 l14 2 l-5 4 a8 8 0 0 0 13 -4z" fill="#2c8a4a"/></g>
+</svg>
+<div class="act">Taller 3<b>Conflictos socioambientales</b>Un plano del barrio con cuatro zonas críticas.</div>
+</div>
+</section>
+
+<section class="pg" data-b="3">
+<div class="run"><span>Libro 3 · Ética Medioambiental</span><span>Fundamento</span></div>
+<h2>Más que técnica: una relación ética con el entorno</h2>
+<p>La ética medioambiental supera una mirada utilitaria de la naturaleza y nos invita a reflexionar sobre nuestro vínculo con el entorno y con las futuras generaciones.</p>
+<div class="card"><b class="t">Lucie Sauvé (2005, 2012)</b>La educación ambiental reconstruye las relaciones entre personas, sociedad y ambiente. Requiere empatía, juicio moral y participación comunitaria para enfrentar conflictos situados en el territorio.</div>
+<div class="card"><b class="t">Mejillones: costa e industria</b>En zonas costeras e industriales como la nuestra, los conflictos socioambientales son parte de la vida diaria de los estudiantes.</div>
+<div class="card line"><b class="t">Corresponsabilidad</b>Las tradiciones religiosas y filosóficas aportan el respeto por la vida; la formación ciudadana entrega herramientas para participar y exigir derechos socioambientales.</div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="3">
+<div class="run"><span>Libro 3 · Ética Medioambiental</span><span>Ficha docente</span></div>
+<h2>Ficha del taller 3</h2>
+<dl class="fic">
+<dt>Asignaturas</dt><dd><span class="chip">Ciencias Naturales</span><span class="chip">Historia</span><span class="chip">Formación Ciudadana</span></dd>
+<dt>Nivel</dt><dd>7° y 8° básico · grupos de 3 a 4</dd>
+<dt>OA</dt><dd><b>HI07 OA 22:</b> impacto humano en el medio.</dd>
+<dt>Actitud</dt><dd><b>CN 07–08 OAA G:</b> cuidado del medioambiente.</dd>
+<dt>OAT</dt><dd><b>Dimensión ciudadana:</b> compromiso con la justicia ambiental.</dd>
+<dt>Objetivo</dt><dd>Analizar problemáticas socioambientales en un plano del entorno, identificarlas y clasificarlas, para proponer acciones responsables y fundamentar por escrito su importancia para el bien común.</dd>
+<dt>Evaluación</dt><dd>Lista de cotejo: clasificación en el plano, vínculo con el bien común y argumento.</dd>
+</dl>
+<div class="time" style="margin-top:12px"><div class="i" style="width:20%">Inicio 15′</div><div class="d" style="width:52%">Desarrollo 50′</div><div class="c" style="width:28%">Cierre 25′</div></div>
+<p class="note">Ajuste 2027: se reemplaza el OA de 1° medio por HI07 OA 22, coherente con 7° y 8° básico.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="3">
+<div class="run"><span>Guía del estudiante · Taller 3</span><span>El plano</span></div>
+<h2>Detectives del barrio</h2>
+<div class="goal"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#3fb0c2"/><circle cx="18" cy="18" r="7" stroke="#fff" stroke-width="3" fill="none"/><path d="M23 23l7 7" stroke="#fff" stroke-width="3"/></svg><div><b>Hoy vamos a…</b>detectar problemas ambientales en un plano del barrio y proponer acciones ciudadanas para cuidar lo común.</div></div>
+<img class="pic" src="img6.jpg" alt="Plano ilustrado del entorno escolar con cuatro zonas numeradas: canal, plaza, kiosco a la salida de la escuela y grifo" style="height:196px">
+<div class="grid2" style="font-size:13.5px">
+<div class="card"><b class="t">1 · Canal</b>¿Qué ves en el agua?</div>
+<div class="card"><b class="t">2 · Plaza</b>¿Cómo están las áreas verdes?</div>
+<div class="card"><b class="t">3 · Salida escuela</b>¿Qué pasa cerca del kiosco?</div>
+<div class="card"><b class="t">4 · Grifo</b>¿Se usa bien el agua?</div>
+</div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="3">
+<div class="run"><span>Guía del estudiante · Taller 3</span><span>Registro y argumento</span></div>
+<h2>Clasificar y actuar</h2>
+<p style="font-size:13.5px"><b>Ámbito:</b> residuos, agua, áreas verdes o consumo. <b>Impacto:</b> a quién afecta y cómo. <b>Acción:</b> qué podemos hacer como ciudadanos.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Zona</th><th>Ámbito</th><th>Impacto en el bien común</th><th>Acción ciudadana</th></tr>
+<tr class="ej"><td><b>1 · Canal</b></td><td>Residuos / agua</td><td>La basura contamina el agua que es de todos y daña a los seres vivos.</td><td>Campaña “El canal no es basurero” y aviso al municipio.</td></tr>
+<tr><td><b>2 · Plaza</b></td><td></td><td></td><td></td></tr>
+<tr><td><b>3 · Salida</b></td><td></td><td></td><td></td></tr>
+<tr><td><b>4 · Grifo</b></td><td></td><td></td><td></td></tr>
+</table></div>
+<p class="note">La primera fila es un ejemplo resuelto para guiarte.</p>
+<div class="q">Argumento cívico: elige una zona y escribe 4 a 5 líneas para tu comunidad. ¿Por qué resolverlo es un deber ciudadano y no solo una tarea técnica?</div>
+<div class="lines"></div><div class="lines"></div><div class="lines"></div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="3">
+<style>.hv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:6px 0 12px}.hv div{border-radius:12px;padding:12px;color:#fff}.hv b{display:block;font:800 18px 'Baloo 2',sans-serif}</style>
+<div class="run"><span>Libro 3 · Ética Medioambiental</span><span>Cierre</span></div>
+<h2>¿Hábito personal o tarea de todos?</h2>
+<p>En el cierre se leen los argumentos y el curso clasifica cada acción propuesta:</p>
+<div class="hv">
+<div style="background:#0f7586"><b>Hábitos personales</b>Lo que cada uno puede cambiar hoy: no botar basura, cerrar la llave, reutilizar.</div>
+<div style="background:#14247e"><b>Gestión comunitaria</b>Lo que requiere organizarse: campañas, cartas al municipio, brigadas ecológicas.</div>
+</div>
+<div class="card line"><b class="t">Conexión con 2027</b>Las mejores propuestas pueden presentarse al Centro de Estudiantes o integrarse al Plan de Formación Ciudadana de la escuela.</div>
+<p class="note">Sugerencia de proyección; su implementación depende de la coordinación con UTP y Convivencia Escolar.</p>
+<div class="folio"></div>
+</section>
+
+<!-- ================= LIBRO 4 ================= -->
+<section class="pg" data-b="4" data-mark="Libro 4">
+<div class="bk">
+<div class="n">Libro 4</div>
+<h2>Interculturalidad</h2>
+<p>Muchas voces, una comunidad: aprender a convivir valorando al otro.</p>
+<svg class="ill" viewBox="0 0 400 220" aria-hidden="true">
+<path d="M40 30 h140 a16 16 0 0 1 16 16 v54 a16 16 0 0 1 -16 16 h-90 l-30 24 v-24 h-20 a16 16 0 0 1 -16 -16 v-54 a16 16 0 0 1 16 -16z" fill="#f5c042"/>
+<path d="M220 50 h140 a16 16 0 0 1 16 16 v54 a16 16 0 0 1 -16 16 h-20 v24 l-30 -24 h-90 a16 16 0 0 1 -16 -16 v-54 a16 16 0 0 1 16 -16z" fill="#fff"/>
+<path d="M120 130 h130 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-80 l-26 18 v-18 h-24 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14z" fill="#e0453f"/>
+<g fill="#14247e"><circle cx="80" cy="72" r="8"/><circle cx="110" cy="72" r="8"/><circle cx="140" cy="72" r="8"/></g>
+<g fill="#3fb0c2"><circle cx="260" cy="92" r="8"/><circle cx="290" cy="92" r="8"/><circle cx="320" cy="92" r="8"/></g>
+<g fill="#fff"><circle cx="160" cy="166" r="7"/><circle cx="186" cy="166" r="7"/><circle cx="212" cy="166" r="7"/></g>
+</svg>
+<div class="act">Taller 4<b>Voces, memorias y cultura</b>Tradiciones y visiones de mundo de nuestra comunidad.</div>
+</div>
+</section>
+
+<section class="pg" data-b="4">
+<style>.w3{display:grid;gap:8px}.w3 div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center;border-radius:12px;padding:9px 12px;background:var(--cl)}.w3 b{font:800 17px/1.1 'Baloo 2',sans-serif;color:var(--cd)}.w3 div:last-child{background:var(--navy);color:#fff}.w3 div:last-child b{color:var(--gold)}</style>
+<div class="run"><span>Libro 4 · Interculturalidad</span><span>Fundamento</span></div>
+<h2>Tres formas de entender la interculturalidad</h2>
+<p>Frente a la creciente diversidad cultural, nacional y de creencias en las aulas, Catherine Walsh (2010) distingue:</p>
+<div class="w3">
+<div><b>Relacional</b><span>Solo contacto básico entre personas de distintas culturas.</span></div>
+<div><b>Funcional</b><span>Acepta las diferencias en la superficie, sin cuestionar las desigualdades.</span></div>
+<div><b>Crítica</b><span>Transforma prácticas excluyentes, no reduce las culturas a lo folclórico y promueve un diálogo en igualdad entre saberes locales y migrantes. <b style="color:var(--gold);font:inherit">Es el enfoque del taller.</b></span></div>
+</div>
+<p style="margin-top:10px">Dialogar sobre creencias y formas de pensar es una práctica real de ciudadanía: respetar la libertad de conciencia no divide al curso, le enseña a convivir en democracia.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="4">
+<div class="run"><span>Libro 4 · Interculturalidad</span><span>Ficha docente</span></div>
+<h2>Ficha del taller 4</h2>
+<dl class="fic">
+<dt>Asignaturas</dt><dd><span class="chip">Orientación</span><span class="chip">Historia</span></dd>
+<dt>Nivel</dt><dd>7° y 8° básico · grupos de 3 a 4</dd>
+<dt>OA</dt><dd><b>OR 07/08 OA 05:</b> derechos y no discriminación.<br><b>HI07 OA 19:</b> la diversidad cultural enriquece a la sociedad.</dd>
+<dt>Actitud</dt><dd>OAA B (Historia, Geografía y Cs. Sociales).</dd>
+<dt>OAT</dt><dd><b>Dimensión sociocultural e intercultural:</b> valorar identidades y reducir estereotipos.</dd>
+<dt>Objetivo</dt><dd>Analizar tradiciones, prácticas culturales y visiones de mundo de la comunidad, relacionándolas con el respeto, la solidaridad y la libertad de conciencia, mediante el diálogo y el trabajo colaborativo.</dd>
+<dt>Evaluación</dt><dd>Escala de apreciación: respeto sin estereotipos, preguntas pertinentes y síntesis.</dd>
+</dl>
+<div class="time" style="margin-top:12px"><div class="i" style="width:22%">Inicio 20′</div><div class="d" style="width:50%">Desarrollo 45′</div><div class="c" style="width:28%">Cierre 25′</div></div>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="4">
+<div class="run"><span>Guía del estudiante · Taller 4</span><span>Glosario</span></div>
+<h2>Palabras para conversar</h2>
+<div class="goal"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#3f63d6"/><path d="M10 12h20v12h-10l-6 5v-5h-4z" fill="#fff"/></svg><div><b>Hoy vamos a…</b>conocer tradiciones y formas de ver el mundo de nuestra comunidad, y descubrir los valores que compartimos.</div></div>
+<div class="card"><b class="t">Pluralismo</b>Que en una comunidad convivan ideas, creencias y culturas distintas, y todas se respeten. <i>Ej.: compañeros católicos, evangélicos y sin religión participan por igual.</i></div>
+<div class="card"><b class="t">Postura laica</b>Forma de ver la vida que no se basa en una religión. Merece el mismo respeto que una creencia religiosa.</div>
+<div class="card"><b class="t">Libertad de conciencia</b>Derecho de cada persona a tener sus propias creencias, o no tenerlas, sin ser obligada ni discriminada.</div>
+<p class="note"><b>Regla del taller:</b> investigamos en la escuela y con nuestra familia, sin salidas solos al barrio.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="4">
+<div class="run"><span>Guía del estudiante · Taller 4</span><span>Registro</span></div>
+<h2>Mapa de tradiciones</h2>
+<p style="font-size:13.5px">En equipo, identifiquen tres tradiciones, prácticas culturales o visiones de mundo (familiares, del territorio, migrantes o de pueblos originarios) presentes en la escuela o en sus familias.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Tradición</th><th>Comunidad que la practica</th><th>Valor cívico</th><th>¿Cómo se vive a diario?</th></tr>
+<tr class="ej"><td>Año Nuevo Andino (Machaq Mara)</td><td>Familias aymaras</td><td>Respeto por la naturaleza</td><td>Se recibe el sol del solsticio de invierno en comunidad.</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<p class="note">La primera fila es un ejemplo. Otras ideas: comidas de familias migrantes, oficios del mar, celebraciones del barrio.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg" data-b="4">
+<div class="run"><span>Guía del estudiante · Taller 4</span><span>Indagación y cierre</span></div>
+<h2>Preguntar para comprender</h2>
+<img class="pic" src="img7.jpg" alt="Estudiantes sentados en círculo conversando en el patio" style="height:140px">
+<p>Escriban dos preguntas abiertas sobre cómo conviven el pluralismo, las creencias religiosas y las posturas laicas en la escuela.</p>
+<div class="q">a. Primera pregunta de indagación:</div><div class="lines" style="margin-bottom:8px"></div>
+<div class="q">b. Segunda pregunta de indagación:</div><div class="lines" style="margin-bottom:8px"></div>
+<div class="q">Síntesis: ¿qué aprendimos sobre empatía y convivencia democrática?</div><div class="lines"></div>
+<p class="note" style="margin-top:8px"><b>Cierre:</b> círculo plenario y mural de compromisos interculturales del curso.</p>
+<div class="folio"></div>
+</section>
+
+<!-- ================= VALIDACIÓN ================= -->
+<section class="pg" data-mark="Validación">
+<style>.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.kp div{background:var(--navy);color:#fff;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3}.kp b{display:block;font:800 28px/1 'Baloo 2',sans-serif;color:var(--gold)}</style>
+<div class="run"><span>4. Validación</span><span>Juicio de expertos</span></div>
+<h2>Validado por 9 docentes</h2>
+<div class="kp"><div><b>9</b>docentes expertos</div><div><b>4</b>criterios, escala 1 a 5</div><div><b>0</b>respuestas en niveles 1 y 2</div></div>
+<p><span class="chip o">Coherencia</span><span class="chip o">Relevancia</span><span class="chip o">Claridad</span><span class="chip o">Suficiencia</span></p>
+<img class="pic" src="img4.jpg" alt="Gráfico de barras apiladas con las frecuencias de validación por actividad y criterio: predominan los niveles 4 y 5" style="background:#fff">
+<p>La mayoría de las valoraciones se ubicó en <b>alto (4)</b> y <b>muy alto (5)</b>. Hubo valoraciones puntuales de nivel moderado (3) en Claridad y Suficiencia de los talleres 1, 2 y 3. El taller 4 obtuvo valoraciones altas y homogéneas.</p>
+<div class="folio"></div>
+</section>
+
+<section class="pg">
+<div class="run"><span>4. Validación</span><span>Mejoras incorporadas</span></div>
+<h2>Lo que mejoramos para 2027</h2>
+<p>Los docentes destacaron el valor de las guías para la formación ciudadana y el pensamiento crítico, e incluso su uso en Orientación e Historia. Sus sugerencias ya están incorporadas en este flipbook:</p>
+<div class="step"><i>1</i><div><b>Objetivo visible.</b> Cada guía abre con “Hoy vamos a…” en lenguaje para 7° y 8°.</div></div>
+<div class="step"><i>2</i><div><b>Equipos y tiempos fijos.</b> Tríos o equipos de 3 a 4, con inicio, desarrollo y cierre dentro de 90 minutos.</div></div>
+<div class="step"><i>3</i><div><b>Ejemplos y glosario.</b> Filas modelo resueltas (talleres 3 y 4) y glosario de pluralismo y laicidad.</div></div>
+<div class="step"><i>4</i><div><b>Cierres con compromiso.</b> Papelógrafo, dramatización, clasificación de acciones y mural.</div></div>
+<div class="step"><i>5</i><div><b>Resguardos.</b> Anonimato en las observaciones e indagación solo en la escuela y la familia.</div></div>
+<div class="folio"></div>
+</section>
+
+<!-- ================= PROPUESTA 2027 ================= -->
+<section class="pg" data-mark="Propuesta 2027">
+<div class="run"><span>5. Propuesta de mejora</span><span>Ciclo 2027</span></div>
+<h2>Propuesta 2027: un ciclo de mejora continua</h2>
+<svg class="ill" viewBox="-40 0 480 250" aria-hidden="true" style="max-width:380px;margin:0 auto 6px">
+<g fill="none" stroke-width="30">
+<path d="M200 35 A90 90 0 0 1 290 125" stroke="#f5c042"/>
+<path d="M290 125 A90 90 0 0 1 200 215" stroke="#e0453f"/>
+<path d="M200 215 A90 90 0 0 1 110 125" stroke="#3fb0c2"/>
+<path d="M110 125 A90 90 0 0 1 200 35" stroke="#3f63d6"/></g>
+<circle cx="200" cy="125" r="56" fill="#14247e"/>
+<text x="200" y="120" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="#f5c042">Puentes</text>
+<text x="200" y="142" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="15" fill="#fff">2027</text>
+<g font-family="Baloo 2" font-weight="800" font-size="17" fill="#14247e">
+<text x="300" y="52">1 Planificar</text><text x="300" y="214">2 Implementar</text>
+<text x="100" y="214" text-anchor="end">3 Evaluar</text><text x="100" y="52" text-anchor="end">4 Ajustar</text></g>
+</svg>
+<div class="grid2" style="font-size:13.5px">
+<div class="card"><b class="t">Planificar</b>Versión 2.0 de las guías con OA, tiempos, ejemplos e instrumentos.</div>
+<div class="card"><b class="t">Implementar</b>4 sesiones de 90′ en biblioteca o sala alternativa, con mediación docente.</div>
+<div class="card"><b class="t">Evaluar</b>Asistencia y observación, rúbricas y listas de cotejo, cuestionario y grupo focal.</div>
+<div class="card"><b class="t">Ajustar</b>Análisis con UTP y docentes para integrarlo al Plan de Formación Ciudadana.</div>
+</div>
+<div class="folio"></div>
+</section>
+
+<section class="pg">
+<style>.rd{list-style:none;padding:0;margin:0}.rd li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1.5px dotted #c8cde0}.rd b{font:800 16px/1.2 'Baloo 2',sans-serif;color:var(--navy)}</style>
+<div class="run"><span>5. Propuesta de mejora</span><span>Hoja de ruta</span></div>
+<h2>Hoja de ruta para el año escolar 2027</h2>
+<ol class="rd">
+<li><b>Marzo</b><span>Presentar el material ajustado a Dirección y UTP para su autorización institucional.</span></li>
+<li><b>Abril</b><span>Reunión con apoderados; firma de consentimientos (familias) y asentimientos (estudiantes).</span></li>
+<li><b>Mayo</b><span>Pilotaje de 4 semanas en paralelo al bloque de Religión: un taller por semana.</span></li>
+<li><b>Junio</b><span>Evaluación: portafolio de evidencias, cuestionario de salida y grupo focal.</span></li>
+<li><b>Julio</b><span>Jornada de reflexión con docentes de Orientación, Historia, Ciencias Naturales y Religión.</span></li>
+<li><b>2° semestre</b><span>Versión ajustada integrada al Plan de Formación Ciudadana (Ley N.° 20.911).</span></li>
+</ol>
+<p class="note" style="margin-top:8px">Calendario sugerido: los meses son referenciales y se ajustan al calendario escolar con UTP.</p>
+<div class="folio"></div>
+</section>
+
+<!-- CONCLUSIÓN -->
+<section class="pg" data-mark="Conclusión">
+<div class="run"><span>6. Conclusión</span><span>Una propuesta para la escuela</span></div>
+<h2>Del vacío a la oportunidad</h2>
+<p>Transformar el bloque de exención en un taller formativo permite superar el tiempo sin actividad y la segregación pasiva, en coherencia con la Ley N.° 20.911, la Ley General de Educación y el PEI 2024–2026, sin vulnerar la libertad de conciencia garantizada por el Decreto N.° 924.</p>
+<div class="card"><b class="t">Respuesta a la pregunta</b>El taller pertinente une OA de Orientación, Historia y Ciencias Naturales con los OAT y la Ley 20.911; tiene objetivos visibles, tiempos claros, ejemplos, resguardos éticos y cierres con compromiso.</div>
+<div class="card"><b class="t">Lo que falta</b>El taller está diseñado y validado, pero aún no se aplica en aula. Su impacto en aprendizajes, convivencia e inclusión se evaluará en el pilotaje 2027.</div>
+<p class="big" style="text-align:center;margin-top:6px">“Aquí cabemos todos” también en el bloque de Religión.</p>
+<div class="folio"></div>
+</section>
+
+<!-- REFERENCIAS -->
+<section class="pg" data-mark="Referencias">
+<div class="run"><span>Referencias</span><span></span></div>
+<h2>Referencias</h2>
+<ul style="font-size:13px;line-height:1.4;padding-left:16px">
+<li>Baeza, J. e Imbarack, P. (2023). Jóvenes “sin religión” en Chile: un acercamiento cualitativo. <i>Última Década, 31</i>(60).</li>
+<li>Cox, C. et al. (2014). Formación ciudadana en la escuela.</li>
+<li>Díaz y Carrillo (2023). Trabajo interdisciplinar.</li>
+<li>Flick, U. (2015). <i>El diseño de investigación cualitativa.</i> Morata.</li>
+<li>Galioto, C. y Bellolio, C. (2024). La clase de religión en el sistema escolar de Chile. <i>Pensamiento Educativo, 61</i>(1).</li>
+<li>Kemmis, S., McTaggart, R. y Nixon, R. (2014). <i>The Action Research Planner.</i> Springer.</li>
+<li>Sauvé, L. (2005, 2012). Educación ambiental.</li>
+<li>Taylor, S., Bogdan, R. y DeVault, M. (2015). <i>Introduction to Qualitative Research Methods.</i></li>
+<li>Walsh, C. (2010). Interculturalidad crítica.</li>
+<li>Decreto N.° 924 (1983) · Ley N.° 20.911 (2016) · Ley N.° 20.370 (LGE).</li>
+<li>Escuela Julia Herrera Varas. PEI 2024–2026 y sitio web institucional.</li>
+</ul>
+<div class="folio"></div>
+</section>
+
+<!-- IMAGEN DEL COLEGIO -->
+<section class="pg schoolpg" data-mark="Final">
+<style>
+.schoolpg{padding:0;background:#bfe6ee}
+.schoolpg svg{position:absolute;inset:0;width:100%;height:100%}
+.schoolpg .cap{position:absolute;left:24px;right:24px;top:24px;background:rgba(10,20,80,.9);color:#fff;border-radius:16px;padding:14px 16px;text-align:center}
+.schoolpg .cap b{display:block;font:800 24px/1.1 'Baloo 2',sans-serif;color:var(--gold)}
+.schoolpg .cap span{font-size:14px}
+</style>
+<svg viewBox="0 0 480 680" preserveAspectRatio="xMidYMid slice" aria-label="Ilustración de la Escuela Julia Herrera Varas frente al mar de Mejillones">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc7dc"/><stop offset="1" stop-color="#e6f6f9"/></linearGradient></defs>
+<rect width="480" height="680" fill="url(#sky)"/>
+<circle cx="392" cy="200" r="44" fill="#f5c042"/>
+<path d="M0 250 L90 190 L170 236 L260 172 L360 230 L480 180 V300 H0Z" fill="#c9a77a"/>
+<path d="M0 270 L120 222 L220 262 L330 214 L480 258 V310 H0Z" fill="#b48d5f"/>
+<rect y="296" width="480" height="40" fill="#3fb0c2"/>
+<path d="M0 312 Q30 304 60 312 T120 312 T180 312 T240 312 T300 312 T360 312 T420 312 T480 312" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+<rect y="336" width="480" height="344" fill="#e9d6b0"/>
+<rect x="40" y="350" width="400" height="190" rx="6" fill="#fffdf6"/>
+<rect x="40" y="350" width="400" height="34" fill="#14247e"/>
+<text x="240" y="373" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="19" fill="#f5c042">ESCUELA JULIA HERRERA VARAS</text>
+<g fill="#3fb0c2" stroke="#14247e" stroke-width="3">
+<rect x="62" y="402" width="46" height="40" rx="3"/><rect x="122" y="402" width="46" height="40" rx="3"/><rect x="312" y="402" width="46" height="40" rx="3"/><rect x="372" y="402" width="46" height="40" rx="3"/>
+<rect x="62" y="462" width="46" height="40" rx="3"/><rect x="122" y="462" width="46" height="40" rx="3"/><rect x="312" y="462" width="46" height="40" rx="3"/><rect x="372" y="462" width="46" height="40" rx="3"/></g>
+<rect x="190" y="396" width="100" height="144" fill="#14247e"/>
+<image href="logo.png" x="206" y="402" width="68" height="81"/>
+<rect x="212" y="490" width="56" height="50" rx="4" fill="#f5c042"/>
+<line x1="240" y1="490" x2="240" y2="540" stroke="#14247e" stroke-width="3"/>
+<rect x="40" y="540" width="400" height="12" fill="#f5c042"/>
+<line x1="456" y1="540" x2="456" y2="380" stroke="#56607f" stroke-width="4"/>
+<path d="M456 380 h34 v22 h-34z" fill="#fff"/><path d="M456 380 h12 v11 h-12z" fill="#14247e"/><path d="M456 391 h34 v11 h-34z" fill="#e0453f"/><circle cx="462" cy="385.5" r="2.5" fill="#fff"/>
+<g><rect x="20" y="470" width="8" height="70" fill="#8a5f00"/><circle cx="24" cy="460" r="24" fill="#2c8a4a"/></g>
+<g fill="#14247e"><circle cx="110" cy="578" r="9"/><rect x="102" y="588" width="16" height="22" rx="5"/></g>
+<g fill="#e0453f"><circle cx="140" cy="582" r="8"/><rect x="133" y="591" width="14" height="19" rx="5"/></g>
+<g fill="#3fb0c2"><circle cx="340" cy="578" r="9"/><rect x="332" y="588" width="16" height="22" rx="5"/></g>
+<g fill="#f5c042"><circle cx="368" cy="582" r="8"/><rect x="361" y="591" width="14" height="19" rx="5"/></g>
+</svg>
+<div class="cap"><b>Escuela Básica “Julia Herrera Varas”</b><span>Mejillones, Región de Antofagasta · Educando desde 1910</span></div>
+</section>
+
+<!-- CONTRAPORTADA -->
+<section class="pg cover">
+<img class="lg" src="logo.png" alt="Insignia de la escuela" style="margin-top:60px">
+<h1 style="font-size:40px;margin-top:20px">Escuela sin fronteras para una educación sin límites</h1>
+<p class="sub">Escuela Básica “Julia Herrera Varas” · Mejillones, Región de Antofagasta</p>
+<div class="who">Universidad Católica del Norte · Facultad de Educación</div>
+</section>
+
+</div>
+
+<script>
+{
+const src=[...document.querySelectorAll('#src > .pg')];
+const book=document.getElementById('book'),zoom=document.getElementById('zoom'),scaler=document.getElementById('scaler'),stage=document.getElementById('stage');
+const prevB=document.getElementById('prev'),nextB=document.getElementById('next'),status=document.getElementById('status');
+const P0=480,H0=680;
+let mode='',leaves=[],cur=0,n=0,face=0;
+
+src.forEach((s,i)=>{const f=s.querySelector('.folio');if(f)f.textContent=i+1;});
+
+const marks=src.map((s,i)=>[s.dataset.mark,i]).filter(m=>m[0]);
+document.querySelectorAll('#src .toc a').forEach(a=>{const m=marks.find(x=>x[0]===a.dataset.go);if(m)a.querySelector('span').textContent=m[1]+1;});
+const chipColors={'Libro 1':'#f5c042','Libro 2':'#e0453f','Libro 3':'#3fb0c2','Libro 4':'#6f8cf0'};
+const chips=document.getElementById('chips');
+chips.innerHTML=marks.filter(m=>!['Nombre','Referencias'].includes(m[0])).map(m=>`<button data-go="${m[0]}" style="--c:${chipColors[m[0]]||'rgba(255,255,255,.5)'}">${m[0]}</button>`).join('');
+
+function faceOf(name){const m=marks.find(x=>x[0]===name);return m?m[1]:0;}
+
+function build(){
+  const W=stage.clientWidth, AH=Math.max(420,innerHeight-190);
+  const s2=Math.min((W-24)/(2*P0),AH/H0,1.2);
+  const newMode=(W<760||s2<.62)?'single':'spread';
+  document.body.classList.toggle('single',newMode==='single');
+  let P=P0,H=H0,s=s2;
+  if(newMode==='single'){P=Math.min(520,W-16);H=Math.min(760,Math.max(480,innerHeight-170));s=1;}
+  book.style.setProperty('--P',P+'px');book.style.setProperty('--H',H+'px');
+  zoom.style.transform=`scale(${s})`;
+  const bw=(newMode==='spread'?2*P:P);
+  scaler.style.width=bw*s+'px';scaler.style.height=H*s+'px';
+  if(newMode===mode)return;
+  mode=newMode;
+  const per=mode==='spread'?2:1;
+  n=Math.ceil(src.length/per);
+  book.innerHTML='';leaves=[];
+  for(let k=0;k<n;k++){
+    const L=document.createElement('div');L.className='leaf';
+    const fr=document.createElement('div');fr.className='face front';fr.appendChild(src[k*per].cloneNode(true));
+    const bk=document.createElement('div');bk.className='face back';
+    const b=per===2?src[k*per+1]:null;
+    if(b)bk.appendChild(b.cloneNode(true));else bk.innerHTML='<div class="blank"></div>';
+    L.append(fr,bk);L.dataset.k=k;book.appendChild(L);leaves.push(L);
+  }
+  goFace(face,true);
+}
+
+function curToFace(c){return mode==='spread'?Math.max(0,2*c-1):c;}
+function goFace(f,instant){
+  face=Math.max(0,Math.min(src.length-1,f));
+  const c=mode==='spread'?Math.ceil(face/2):face;
+  setCur(c,instant);
+}
+function setCur(c,instant){
+  c=Math.max(0,Math.min(mode==='spread'?n:n-1,c));
+  const old=cur;cur=c;
+  leaves.forEach((L,k)=>{
+    if(instant)L.style.transition='none';
+    const fl=k<cur;
+    const moving=(k>=Math.min(old,cur)&&k<Math.max(old,cur));
+    L.style.zIndex=moving&&!instant?n+5:(fl?k+1:n-k);
+    L.classList.toggle('flipped',fl);
+    L.classList.toggle('up',k===cur||k===cur-1);
+    if(moving&&!instant)setTimeout(()=>{L.style.zIndex=(k<cur?k+1:n-k)},880);
+  });
+  if(instant){book.offsetWidth;leaves.forEach(L=>L.style.transition='');}
+  if(mode==='spread'){
+    const P=parseFloat(book.style.getPropertyValue('--P'));
+    book.style.transform=cur===0?`translateX(${-P/2}px)`:cur===n?`translateX(${P/2}px)`:'none';
+  }else book.style.transform='none';
+  face=curToFace(cur);
+  const tot=src.length;
+  if(mode==='spread'){
+    if(cur===0)status.textContent='Portada';
+    else if(cur===n)status.textContent='Contraportada';
+    else status.textContent=`Páginas ${2*cur}–${Math.min(2*cur+1,tot)} de ${tot}`;
+  }else status.textContent=cur===0?'Portada':`Página ${cur+1} de ${tot}`;
+  prevB.disabled=cur===0;nextB.disabled=cur>=(mode==='spread'?n:n-1);
+  const vis=leaves[mode==='spread'?cur:cur];
+  if(mode==='single'&&vis){const p=vis.querySelector('.front .pg');if(p)p.scrollTop=0;}
+}
+const next=()=>setCur(cur+1),prev=()=>setCur(cur-1);
+prevB.onclick=prev;nextB.onclick=next;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();goFace(faceOf(g.dataset.go));return;}
+  if(e.target.closest('a,button'))return;
+  const L=e.target.closest('.leaf');if(!L)return;
+  if(mode==='spread'){L.classList.contains('flipped')?prev():next();}
+  else{const r=L.getBoundingClientRect();const x=e.clientX-r.left;if(x>r.width*.78)next();else if(x<r.width*.22)prev();}
+});
+let tx=0,ty=0;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?next():prev();}},{passive:true});
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,120)});ro.observe(stage);
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120)});
+build();
+}
+</script>
+</body>
+</html>
